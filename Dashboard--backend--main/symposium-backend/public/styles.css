@@ -131,6 +131,31 @@ body {
     box-shadow: 0 0 18px rgba(225, 6, 0, 0.25);
 }
 
+.logout-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--f1-red);
+    border-radius: 6px;
+    background: rgba(225, 6, 0, 0.15);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--f1-red);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(225, 6, 0, 0.2);
+}
+
+.logout-btn:hover {
+    background: rgba(225, 6, 0, 0.3);
+    box-shadow: 0 0 20px rgba(225, 6, 0, 0.4);
+    transform: scale(1.05);
+}
+
+.logout-btn:active {
+    transform: scale(0.95);
+}
+
 /* Total Counter Section (F1 Lap Counter Style) */
 .total-counter-section {
     position: relative;

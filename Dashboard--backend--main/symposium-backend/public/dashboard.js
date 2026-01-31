@@ -15,6 +15,22 @@ class F1Dashboard {
     }
 
     init() {
+        // Check authentication
+        const token = sessionStorage.getItem('authToken');
+        if (!token) {
+            window.location.href = '/login';
+            return;
+        }
+
+        // Setup logout button
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                sessionStorage.clear();
+                window.location.href = '/login';
+            });
+        }
+
         this.updateTimestamp();
         this.initChart();
         this.startAutoRefresh();
@@ -173,7 +189,24 @@ updateTotalCounter() {
 
 updateEventCards() {
     const eventsGrid = document.getElementById('eventsGrid');
-    const totalParticipants = this.data.length;
+
+    // Define events with maxLimit = 100
+    const maxLimit100Events = [
+        'Inside a Blockchain: Transactions, Blocks & Hashes',
+        'BYOG – Build Your Own Game',
+        'MindTrace - AI in Cybersecurity',
+        'MCP & AI: Building Smart AI Agents',
+        'Spiking Neural Networks for Neuromorphic Systems'
+    ];
+
+    // Function to get maxLimit for an event
+    const getMaxLimit = (eventName) => {
+        return maxLimit100Events.some(e => eventName.includes(e.split('–')[0].trim()) || 
+                                           eventName.includes(e.split(':')[0].trim()) ||
+                                           eventName === e)
+            ? 100 
+            : 300;
+    };
 
     // Sort events by count (descending)
     const sortedEvents = Object.values(this.eventStats).sort((a, b) => b.count - a.count);
@@ -181,6 +214,8 @@ updateEventCards() {
     eventsGrid.innerHTML = '';
 
     sortedEvents.forEach(event => {
+        const maxLimit = getMaxLimit(event.name);
+        const percentage = Math.min(((event.count / maxLimit) * 100).toFixed(1), 100);
         const growthInfo = this.eventGrowthRates[event.name] || { growth: 0, rate: 0 };
 
         const card = document.createElement('div');
@@ -188,9 +223,12 @@ updateEventCards() {
         card.innerHTML = `
                 <div class="event-header">
                     <div class="event-name">${event.name}</div>
-                    <div class="event-count" data-count="${event.count}">${event.count}</div>
+                    <div class="event-count" data-count="${event.count}">${event.count} / ${maxLimit}</div>
                 </div>
                 <div class="event-stats">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: ${percentage}%"></div>
+                    </div>
                     ${growthInfo.growth > 0 ? `
                         <div class="event-percentage" style="margin-top: 8px; font-size: 12px;">
                             <span style="color: var(--f1-neon-green);">+${growthInfo.growth} recent</span>
