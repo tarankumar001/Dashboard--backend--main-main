@@ -199,8 +199,16 @@ updateEventCards() {
         'Spiking Neural Networks for Neuromorphic Systems'
     ];
 
+    // Define events with maxLimit = 50
+    const maxLimit50Events = [
+        'Resolution Captures'
+    ];
+
     // Function to get maxLimit for an event
     const getMaxLimit = (eventName) => {
+        if (maxLimit50Events.some(e => eventName.includes(e))) {
+            return 50;
+        }
         return maxLimit100Events.some(e => eventName.includes(e.split('–')[0].trim()) || 
                                            eventName.includes(e.split(':')[0].trim()) ||
                                            eventName === e)

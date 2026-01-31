@@ -14,17 +14,17 @@
 
         body {
             font-family: 'Courier New', monospace;
-            background: linear-gradient(135deg, #2a0a0a 0%, #3e1a1a 50%, #2b0d0d 100%);
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: #ffb3b3;
+            color: #b3b3b3;
             overflow: hidden;
             position: relative;
         }
 
-        /* Subtle animated red grid background */
+        /* Subtle animated dark grid background */
         body::before {
             content: '';
             position: fixed;
@@ -33,8 +33,8 @@
             width: 100%;
             height: 100%;
             background-image:
-                linear-gradient(0deg, transparent 24%, rgba(255, 24, 24, 0.05) 25%, rgba(255, 24, 24, 0.05) 26%, transparent 27%, transparent 74%, rgba(255, 24, 24, 0.05) 75%, rgba(255, 24, 24, 0.05) 76%, transparent 77%, transparent),
-                linear-gradient(90deg, transparent 24%, rgba(255, 24, 24, 0.05) 25%, rgba(255, 24, 24, 0.05) 26%, transparent 27%, transparent 74%, rgba(255, 24, 24, 0.05) 75%, rgba(255, 24, 24, 0.05) 76%, transparent 77%, transparent);
+                linear-gradient(0deg, transparent 24%, rgba(100, 100, 100, 0.05) 25%, rgba(100, 100, 100, 0.05) 26%, transparent 27%, transparent 74%, rgba(100, 100, 100, 0.05) 75%, rgba(100, 100, 100, 0.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(100, 100, 100, 0.05) 25%, rgba(100, 100, 100, 0.05) 26%, transparent 27%, transparent 74%, rgba(100, 100, 100, 0.05) 75%, rgba(100, 100, 100, 0.05) 76%, transparent 77%, transparent);
             background-size: 50px 50px;
             pointer-events: none;
             z-index: 0;
@@ -55,7 +55,7 @@
         }
 
         .login-box {
-            background: rgba(40, 10, 10, 0.92);
+            background: rgba(40, 10, 10, 0.95);
             border: 2px solid #ff4d4d;
             border-radius: 6px;
             padding: 40px;
@@ -275,7 +275,7 @@
         <div class="login-box">
             <div class="login-header">
                 <div class="particle-effect" id="headerParticles"></div>
-                <div class="login-title">⚡ TALOS 5.0 ⚡</div>
+                <div class="login-title">TALOS 5.0</div>
                 <div class="header-accent"></div>
                 <div class="login-subtitle">LIVE REGISTRATION SYSTEM</div>
                 <div class="header-accent"></div>
