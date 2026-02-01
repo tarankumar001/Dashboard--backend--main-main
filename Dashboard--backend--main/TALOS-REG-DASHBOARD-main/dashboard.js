@@ -357,9 +357,9 @@ showEventDetails(eventName) {
     }
 
     const headers = (this.headers && this.headers.length > 0) ? this.headers : [];
-    const nameIdx = CONFIG?.COLUMNS?.NAME ?? 1;
-    const collegeIdx = CONFIG?.COLUMNS?.COLLEGE ?? 2;
-    const timestampIdx = CONFIG?.COLUMNS?.TIMESTAMP ?? 0;
+    const nameIdx = CONFIG?.COLUMNS?.NAME ?? 0;
+    const collegeIdx = CONFIG?.COLUMNS?.COLLEGE ?? 4;
+    const timestampIdx = CONFIG?.COLUMNS?.TIMESTAMP ?? 5;
 
     let paymentIdx = null;
     if (typeof CONFIG?.PAYMENT_INDEX === 'number') {

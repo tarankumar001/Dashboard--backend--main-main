@@ -397,18 +397,16 @@ showEventDetails(eventName) {
     }
 
     const headers = (this.headers && this.headers.length > 0) ? this.headers : [];
-    const nameIdx = CONFIG?.COLUMNS?.NAME ?? 1;
-    const emailIdx = CONFIG?.COLUMNS?.EMAIL ?? 0;
+    const nameIdx = CONFIG?.COLUMNS?.NAME ?? 0;
+    const emailIdx = CONFIG?.COLUMNS?.EMAIL ?? 1;
     const collegeIdx = CONFIG?.COLUMNS?.COLLEGE ?? 4;
     const timestampIdx = CONFIG?.COLUMNS?.TIMESTAMP ?? 5;
     const eventIdx = CONFIG?.COLUMNS?.EVENT ?? 3;
-
-    // Simplified view: Name, Event, College, Timestamp
+    // Simplified view: Name, Email, College
     const compactColumns = [
         { label: 'Name', idx: nameIdx },
-        { label: 'Event', idx: eventIdx },
-        { label: 'College', idx: collegeIdx },
-        { label: 'Timestamp', idx: timestampIdx }
+        { label: 'Email', idx: emailIdx },
+        { label: 'College', idx: collegeIdx }
     ];
 
     // Header

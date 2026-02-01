@@ -108,11 +108,14 @@ export async function getAllExcelData() {
     try {
         const now = Date.now();
         
+        // Always refresh to ensure latest column mapping
+        /*
         // Return cached data if still fresh (< 20 seconds old)
         if (cachedData && (now - lastFetchTime) < CACHE_DURATION) {
             console.log("📦 Returning cached data (", Math.round((now - lastFetchTime) / 1000), "sec old)");
             return cachedData;
         }
+        */
 
         const ready = await initSheets();
         if (!ready || !sheets) {
@@ -172,7 +175,14 @@ export async function getAllExcelData() {
                 const idxOf = (re) => header.findIndex(h => re.test(h));
 
                 const timestampIdx = idxOf(/timestamp|submitted/);
-                const nameIdx = idxOf(/\bname\b|^your\s+name|^name|full\s*name/);
+                // Prioritize "Team Leader Name" over "Participant Name" (but exclude email columns)
+                let nameIdx = header.findIndex(h => /team\s*leader\s*name/.test(h) && !/email/.test(h));
+                if (nameIdx === -1) {
+                    nameIdx = header.findIndex(h => /participant\s*name|participant/.test(h) && !/email/.test(h));
+                }
+                if (nameIdx === -1) {
+                    nameIdx = idxOf(/\bname\b|^your\s+name|^name|full\s*name/);
+                }
                 const emailIdx = idxOf(/email|mail/);
                 const teamIdx = idxOf(/team|group/);
                 const collegeIdx = idxOf(/college|institution|school|university/);
